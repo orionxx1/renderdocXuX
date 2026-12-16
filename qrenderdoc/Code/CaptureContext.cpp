@@ -369,9 +369,9 @@ rdcstr CaptureContext::TempCaptureFilename(const rdcstr &appname)
   {
     dir = QDir(QDir::tempPath());
 
-    dir.mkdir(lit("RenderDoc"));
+    dir.mkdir(lit("RenderXuX"));
 
-    dir = QDir(dir.absoluteFilePath(lit("RenderDoc")));
+    dir = QDir(dir.absoluteFilePath(lit("RenderXuX")));
   }
 
   return dir.absoluteFilePath(

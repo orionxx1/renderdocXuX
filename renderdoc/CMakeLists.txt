@@ -662,6 +662,8 @@ endif()
 
 if(INTERNAL_SELF_CAPTURE)
     set_target_properties(renderdoc PROPERTIES OUTPUT_NAME "rdocself")
+elseif(NOT ANDROID)
+    set_target_properties(renderdoc PROPERTIES OUTPUT_NAME ${RDOC_BASE_NAME})
 endif()
 
 if(ANDROID)
@@ -671,7 +673,7 @@ if(ANDROID)
     endif()
     set_target_properties(renderdoc PROPERTIES LINK_FLAGS "${RDOC_LINK_FLAGS}")
     # rename output library
-    set_target_properties(renderdoc PROPERTIES OUTPUT_NAME "VkLayer_GLES_RenderDoc")
+    set_target_properties(renderdoc PROPERTIES OUTPUT_NAME "VkLayer_GLES_RenderXuX")
 
     if(STRIP_ANDROID_LIBRARY AND ANDROID_STRIP_TOOL AND RELEASE_MODE)
         add_custom_command(TARGET renderdoc POST_BUILD

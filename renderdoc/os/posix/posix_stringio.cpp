@@ -151,7 +151,7 @@ rdcstr GetReplayAppFilename()
   dladdr((void *)&soLocator, &info);
   rdcstr path = info.dli_fname ? info.dli_fname : "";
   path = get_dirname(path);
-  rdcstr replay = path + "/qrenderdoc";
+  rdcstr replay = path + "/qrenderXuX";
 
   FILE *f = FileIO::fopen(replay, FileIO::ReadText);
   if(f)
@@ -171,7 +171,7 @@ rdcstr GetReplayAppFilename()
 #endif
 
   // leave the lib/ folder, and go into bin/
-  replay += "../bin/qrenderdoc";
+  replay += "../bin/qrenderXuX";
 
   f = FileIO::fopen(replay, FileIO::ReadText);
   if(f)
@@ -181,8 +181,8 @@ rdcstr GetReplayAppFilename()
   }
 
   // random guesses!
-  const char *guess[] = {"/opt/renderdoc/qrenderdoc", "/opt/renderdoc/bin/qrenderdoc",
-                         "/usr/local/bin/qrenderdoc", "/usr/bin/qrenderdoc"};
+  const char *guess[] = {"/opt/renderdoc/qrenderXuX", "/opt/renderdoc/bin/qrenderXuX",
+                         "/usr/local/bin/qrenderXuX", "/usr/bin/qrenderXuX"};
 
   for(size_t i = 0; i < ARRAY_COUNT(guess); i++)
   {
@@ -195,7 +195,7 @@ rdcstr GetReplayAppFilename()
   }
 
   // out of ideas, just return the filename and hope it's in PATH
-  return "qrenderdoc";
+  return "qrenderXuX";
 }
 
 void GetDefaultFiles(const rdcstr &logBaseName, rdcstr &capture_filename, rdcstr &logging_filename,
@@ -232,7 +232,7 @@ void GetDefaultFiles(const rdcstr &logBaseName, rdcstr &capture_filename, rdcstr
   }
 
   capture_filename =
-      StringFormat::Fmt("%s/RenderDoc/%s_%04d.%02d.%02d_%02d.%02d.rdc", temp_folder, mod,
+      StringFormat::Fmt("%s/RenderXuX/%s_%04d.%02d.%02d_%02d.%02d.rdc", temp_folder, mod,
                         1900 + now.tm_year, now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min);
 
   // set by UI when launching programs so all logging goes to the same file
@@ -241,7 +241,7 @@ void GetDefaultFiles(const rdcstr &logBaseName, rdcstr &capture_filename, rdcstr
     logging_filename = logfile_override;
   else
     logging_filename = StringFormat::Fmt(
-        "%s/RenderDoc/%s_%04d.%02d.%02d_%02d.%02d.%02d.log", temp_folder, logBaseName.c_str(),
+        "%s/RenderXuX/%s_%04d.%02d.%02d_%02d.%02d.%02d.log", temp_folder, logBaseName.c_str(),
         1900 + now.tm_year, now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min, now.tm_sec);
 }
 

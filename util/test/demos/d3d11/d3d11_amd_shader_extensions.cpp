@@ -97,7 +97,7 @@ void main(uint3 threadID : SV_DispatchThreadID)
     if(!agsLib)
     {
       // try in plugins folder next to renderdoc.dll
-      HMODULE rdocmod = GetModuleHandleA("renderdoc.dll");
+      HMODULE rdocmod = GetModuleHandleA("renderXuX.dll");
       char path[MAX_PATH + 1] = {};
 
       if(rdocmod)
